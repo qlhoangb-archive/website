@@ -1,15 +1,15 @@
 hi i'm eric // lbee // b // long. a crazy guy. and i...
-- don't use social media (except discord & linkedin).
-- crazy about tracking the habits
+- don't use social medias (except discord & linkedin).
+- crazy about tracking the habits.
 - believe in things-i-do would reflect my personality!
 
 ### EDUCATIONAL BACKGROUND
-- Bachelor of Science in Computer Science (this's about the future).
+- Bachelor of Science in Computer Engineering (2028 EXPECTED 😭)
 
 ### OTHER INTERESTS
-- reading books w/. self-help & psychology.
+- reading books. self-help & psychology.
 - exploring new tech stacks.
-- learning new things, currently: 
+- encoding ma brain smth new, for the moment. 
     - Japanese
     - archlinux ricing
     - self-care

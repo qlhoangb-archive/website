@@ -49,10 +49,10 @@ export default function FaqWindow({
     {
       question: "WHICH my degrees?",
       answer: [
-        "- FPT PolySchool // 2022 - 2026 // Software Engineering.",
-          "- affiliated w/. FPT University.",
-          "- GPA: 3.85/4.0 // top 10%",
-        "- FPT University - Hoa Lac camp // 2026 - 2028 // Computer Science",
+        "- FPT PolySchool // 2022 - 2025.",
+        "  - affiliated w FPT University.",
+        "  - GPA: 3.86/4.0 ~5%",
+        "- FPT University - Hoa Lac camp // 2025 - 2028 // Computer Engineering",
         "- Master? // definitely i would! but unsured y:?",
       ]
     },
@@ -103,8 +103,7 @@ export default function FaqWindow({
     {
       question: "do you btw!?",
       answer: [
-        "- absolutely! btw i use arch.",
-        "- ma daily-drive since 25.Sep.",
+        "- nah. i use arch btw.",
       ]
     }
   ];
@@ -152,7 +151,7 @@ export default function FaqWindow({
               color: cfg.titleText.color
             }}
           >
-            frequently asked questions
+            no-one-asked questions
           </span>
           <button
             onMouseDown={e => e.stopPropagation()}

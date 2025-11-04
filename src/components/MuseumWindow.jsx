@@ -147,7 +147,7 @@ export default function MuseumWindow({
                 marginLeft: cfg.sectionSubTitle.margin[3] + 'px'
               }}
             >
-              (J.V.Scholz special reccs)
+              (jvscholzlzlz special reccs!)
             </p>
             
             <div
@@ -286,7 +286,7 @@ export default function MuseumWindow({
                 marginLeft: cfg.sectionSubTitle.margin[3] + 'px'
               }}
             >
-              (some of the most techs i owned)
+              (few (memorable) techs i owned // scenerily. ipad kid)
             </p>
             
             <div
@@ -376,7 +376,7 @@ export default function MuseumWindow({
                 marginLeft: cfg.sectionSubTitle.margin[3] + 'px'
               }}
             >
-              (wanna show guys my kingdom of hand-made products)
+              (ma kingdom of hand-made products)
             </p>
             
             <div
@@ -417,7 +417,7 @@ export default function MuseumWindow({
                 marginLeft: cfg.sectionSubTitle.margin[3] + 'px'
               }}
             >
-              ('childhood' who does not even play a game, huh?)
+              ('childhood' // who does not even play a game, huh?)
             </p>
             
             <div
@@ -567,7 +567,7 @@ export default function MuseumWindow({
                 marginLeft: cfg.sectionSubTitle.margin[3] + 'px'
               }}
             >
-              (evelyn)
+              (eveklyna////)
             </p>
             
             <div

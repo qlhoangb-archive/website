@@ -193,7 +193,7 @@ export default {
     closeButton: { fontSize: '1.5rem', fontWeight: 'bold', color: 'titleColor' },
     contentArea: { height: 340, margin: [5, 20, 5, 20] },
     groupLinks: {
-      discord:  { width: 100, height: 120, padding: [10, 5, 0, 5], source: '/sources/ico/links/discord.webp',  url: 'https://discord.gg/jvscholz/' },
+      discord:  { width: 100, height: 120, padding: [10, 5, 0, 5], source: '/sources/ico/links/discord.webp',  url: 'https://discord.com/users/316929458546409475/' },
       telegram: { width: 100, height: 120, padding: [10, 5, 0, 5], source: '/sources/ico/links/telegram.webp', url: 'https://t.me/lbee2012/' },
       linkedin: { width: 100, height: 120, padding: [10, 5, 0, 5], source: '/sources/ico/links/linkedin.webp', url: 'https://linkedin.com/in/lbee2012/' },
       github:   { width: 100, height: 120, padding: [10, 5, 0, 5], source: '/sources/ico/links/github.webp',   url: 'https://github.com/lbee2012/' },
