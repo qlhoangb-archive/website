@@ -1,5 +1,5 @@
 import '../styles/globals.css';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { JetBrains_Mono } from 'next/font/google';
 import Head from 'next/head';
 import uiSpec from '../src/ui-spec';
@@ -14,43 +14,47 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export default function App({ Component, pageProps }) {
-  const themes = useMemo(() => uiSpec.theme || {}, []);
-  const [themeName, setThemeName] = useState('light');
+  const palette = uiSpec.palette;
 
+  // Background music — autoplays or starts on first interaction if browser blocks
   useEffect(() => {
-    const storedTheme = typeof window !== 'undefined' ? window.localStorage.getItem('theme') : null;
-    if (storedTheme && themes[storedTheme]) {
-      setThemeName(storedTheme);
-      return;
-    }
+    const audio = new Audio('/sources/aud/main/tsunagu.mp3');
+    audio.loop = true;
+    audio.volume = 0.4;
 
-    if (typeof window !== 'undefined') {
-      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      setThemeName(prefersDark && themes.dark ? 'dark' : 'light');
-    }
-  }, [themes]);
+    const tryPlay = () => {
+      audio.play().catch(() => {
+        // Autoplay blocked — wait for first user interaction
+        const onInteraction = () => {
+          audio.play().catch(() => {});
+        };
+        window.addEventListener('click',      onInteraction, { once: true });
+        window.addEventListener('keydown',    onInteraction, { once: true });
+        window.addEventListener('touchstart', onInteraction, { once: true });
+      });
+    };
 
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    window.localStorage.setItem('theme', themeName);
-    document.documentElement.dataset.theme = themeName;
-  }, [themeName]);
+    tryPlay();
+    return () => { audio.pause(); audio.src = ''; };
+  }, []);
 
-  const palette = useMemo(() => themes[themeName] || themes.light || {}, [themes, themeName]);
-
-  const toggleTheme = () => {
-    setThemeName((prev) => {
-      if (prev === 'light' && themes.dark) return 'dark';
-      return 'light';
-    });
-  };
+  const criticalImagePreloads = useMemo(() => {
+    const imageSources = [
+      palette.mainBackgroundImage,
+      uiSpec.about?.profileImage?.source
+    ];
+    return [...new Set(imageSources.filter(Boolean))];
+  }, [palette]);
 
   return (
-    <ThemeContext.Provider value={{ themeName, palette, toggleTheme }}>
+    <ThemeContext.Provider value={{ palette }}>
       <div className={jetbrainsMono.className} style={{ backgroundColor: palette.mainBg, minHeight: '100vh' }}>
         <Head>
           <meta name="viewport" content="width=device-width, initial-scale=1" />
           <link rel="icon" href={uiSpec.main.favicon} />
+          {criticalImagePreloads.map((href) => (
+            <link key={href} rel="preload" as="image" href={href} />
+          ))}
           <title>erichy</title>
         </Head>
         <Component {...pageProps} />

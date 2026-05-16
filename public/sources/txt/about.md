@@ -1,20 +1,27 @@
-hi i'm eric // lbee // b // long. a crazy guy. and i...
-- don't use social medias (except discord & linkedin).
-- crazy about tracking the habits.
-- believe in things-i-do would reflect my personality!
+hi i'm RON; ngbthg`...
+- vie- 19yo, bit of weirdo
+- built n maintaining ma site! <3
 
-### EDUCATIONAL BACKGROUND
-- Bachelor of Science in Computer Engineering (2028 EXPECTED 😭)
+### EDUCATION
+- high school dropout
+- FPT Uni- 
+    - major: cyber security
+    - graduation (expected): late 2029
 
-### OTHER INTERESTS
-- reading books. self-help & psychology.
-- exploring new tech stacks.
-- encoding ma brain smth new, for the moment. 
-    - Japanese
-    - archlinux ricing
-    - self-care
+### INTERESTS
+- old-school comps
+- vintage jdm cars
+- learning new things
+  - jap
+  - linux
+  - drift
 
-### LANGUAGE PROFICIENCY
-- modest **English** // IELTS - 6.0.
-- natively **Vietnamese**.
-- tiny on **Japanese** // pre-school ability.
+### LANGUAGES
+- modest English　(英語).
+- preschool 日本語　(Japanese).
+
+### CONTACT
+- [discord](https://discord.com/users/316929458546409475/)
+- [whatsapp](https://wa.me/84947448325/)
+- [email](mailto:qlhoangb@gmail.com)
+- [github](https://github.com/lbee2012/)

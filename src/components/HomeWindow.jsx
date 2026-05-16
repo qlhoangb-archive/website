@@ -75,9 +75,9 @@ export default function HomeWindow({ onOpen }) {
               color: cfg.mainText.colors[0]
             }}
           >
-            <span>hey!&nbsp;</span>
+            <span>yosh.&nbsp;</span>
             <span style={{ color: cfg.mainText.colors[1], marginLeft: cfg.mainText.marginLeft + 'px' }}>
-              it's eric
+              it's RON
             </span>
           </div>
 
@@ -90,7 +90,7 @@ export default function HomeWindow({ onOpen }) {
               color: cfg.supportingText.color
             }}
           >
-            technology enthusiasm // 40%
+            niche stuff collector \\ 40%
           </div>
 
           {/* icon groups */}

@@ -1,23 +1,20 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import uiSpec from '../src/ui-spec';
 import HomeWindow from '../src/components/HomeWindow';
-import AboutWindow from '../src/components/AboutWindow';
-import WorkWindow from '../src/components/WorkWindow';
-import LinksWindow from '../src/components/LinksWindow';
-import ContactWindow from '../src/components/ContactWindow';
-import MuseumWindow from '../src/components/MuseumWindow';
-import FaqWindow from '../src/components/FaqWindow';
-import BlogsWindow from '../src/components/BlogsWindow';
-import { useThemedSpec } from '../src/theme/useThemedSpec';
-import { useTheme } from '../src/theme/ThemeContext';
+import dynamic from 'next/dynamic';
 
-const WINDOW_KEYS = ['about', 'work', 'links', 'contact', 'faq', 'museum', 'blogs'];
+const AboutWindow = dynamic(() => import('../src/components/AboutWindow'), { ssr: false });
+const MuseumWindow = dynamic(() => import('../src/components/MuseumWindow'), { ssr: false });
+const FaqWindow = dynamic(() => import('../src/components/FaqWindow'), { ssr: false });
+const PostsWindow = dynamic(() => import('../src/components/PostsWindow'), { ssr: false });
+import { useThemedSpec } from '../src/theme/useThemedSpec';
+
+const WINDOW_KEYS = ['about', 'faq', 'museum', 'posts'];
 const ANIMATION_DURATION = 240;
 const WINDOW_POSITION_STORAGE_KEY = 'erichy-window-positions';
 
 export default function Home() {
   const mainCfg = useThemedSpec('main');
-  const { toggleTheme } = useTheme();
   const basePositions = useMemo(() => uiSpec.positioning || {}, []);
   const [windowLifecycle, setWindowLifecycle] = useState(() =>
     WINDOW_KEYS.reduce((acc, key) => {
@@ -168,70 +165,25 @@ export default function Home() {
       return next;
     });
   }, []);
-  const togglePositionKey = mainCfg?.darkMode?.positionKey || 'appearanceToggle';
-  const togglePosition = getDefaultPosition(togglePositionKey);
-  const toggleButtonCfg = mainCfg?.darkMode?.button || {};
-  const toggleFrameSize = mainCfg?.darkMode?.frameSize ?? toggleButtonCfg.size ?? 48;
-  const toggleBorderRadius = toggleButtonCfg.borderRadius ?? toggleFrameSize / 2;
-  const toggleTop = typeof togglePosition.y === 'number' ? togglePosition.y : 20;
-  const toggleLeft = typeof togglePosition.x === 'number' ? togglePosition.x : 20;
-
   return (
     <>
       {/* Background image with blur effect */}
       <div
         style={{
           position: 'fixed',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
+          top: '-20px',
+          left: '-20px',
+          right: '-20px',
+          bottom: '-20px',
           backgroundImage: `url(${mainCfg.backgroundImage})`,
           backgroundPosition: 'center center',
           backgroundRepeat: 'no-repeat',
           backgroundSize: 'cover',
-          filter: 'blur(3px)',
+          filter: 'blur(14px)',
           zIndex: -1
         }}
       />
       <main style={{ width: '100vw', height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'transparent', color: mainCfg?.textColor }}>
-        {mainCfg?.darkMode?.enabled && (
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={mainCfg.darkMode.tooltip || 'Toggle theme'}
-            style={{
-              position: 'fixed',
-              top: toggleTop + 'px',
-              left: toggleLeft + 'px',
-              width: toggleFrameSize + 'px',
-              height: toggleFrameSize + 'px',
-              borderRadius: toggleBorderRadius + 'px',
-              background: toggleButtonCfg.background || 'rgba(255,255,255,0.85)',
-              color: toggleButtonCfg.color || '#000000',
-              border: toggleButtonCfg.border || 'none',
-              boxShadow: toggleButtonCfg.shadow || 'none',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              cursor: 'pointer',
-              transition: 'transform 0.2s ease',
-              zIndex: 1100
-            }}
-            onMouseDown={(e) => e.stopPropagation()}
-            onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.05)')}
-            onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
-          >
-            <img
-              src={mainCfg.darkMode.icon}
-              alt="Theme icon"
-              style={{
-                width: (mainCfg.darkMode.iconSize || 28) + 'px',
-                height: (mainCfg.darkMode.iconSize || 28) + 'px'
-              }}
-            />
-          </button>
-        )}
         <HomeWindow onOpen={openWindow} />
         {windowLifecycle.about.isMounted && (
           <AboutWindow
@@ -241,37 +193,6 @@ export default function Home() {
             isOpen={windowLifecycle.about.isOpen}
             defaultPosition={getDefaultPosition('about')}
             onDragStop={(event, data) => handleWindowDragStop('about', data)}
-          />
-        )}
-        {windowLifecycle.work.isMounted && (
-          <WorkWindow
-            onClose={() => closeWindow('work')}
-            onFocus={() => handleFocus('work')}
-            zIndex={getZIndex('work')}
-            isOpen={windowLifecycle.work.isOpen}
-            defaultPosition={getDefaultPosition('work')}
-            onDragStop={(event, data) => handleWindowDragStop('work', data)}
-          />
-        )}
-        {windowLifecycle.links.isMounted && (
-          <LinksWindow
-            onClose={() => closeWindow('links')}
-            onOpenContact={() => openWindow('contact')}
-            onFocus={() => handleFocus('links')}
-            zIndex={getZIndex('links')}
-            isOpen={windowLifecycle.links.isOpen}
-            defaultPosition={getDefaultPosition('links')}
-            onDragStop={(event, data) => handleWindowDragStop('links', data)}
-          />
-        )}
-        {windowLifecycle.contact.isMounted && (
-          <ContactWindow
-            onClose={() => closeWindow('contact')}
-            onFocus={() => handleFocus('contact')}
-            zIndex={getZIndex('contact')}
-            isOpen={windowLifecycle.contact.isOpen}
-            defaultPosition={getDefaultPosition('contact')}
-            onDragStop={(event, data) => handleWindowDragStop('contact', data)}
           />
         )}
         {windowLifecycle.museum.isMounted && (
@@ -284,6 +205,16 @@ export default function Home() {
             onDragStop={(event, data) => handleWindowDragStop('museum', data)}
           />
         )}
+        {windowLifecycle.posts.isMounted && (
+          <PostsWindow
+            onClose={() => closeWindow('posts')}
+            onFocus={() => handleFocus('posts')}
+            zIndex={getZIndex('posts')}
+            isOpen={windowLifecycle.posts.isOpen}
+            defaultPosition={getDefaultPosition('posts')}
+            onDragStop={(event, data) => handleWindowDragStop('posts', data)}
+          />
+        )}
         {windowLifecycle.faq.isMounted && (
           <FaqWindow
             onClose={() => closeWindow('faq')}
@@ -294,60 +225,6 @@ export default function Home() {
             onDragStop={(event, data) => handleWindowDragStop('faq', data)}
           />
         )}
-        {windowLifecycle.blogs.isMounted && (
-          <BlogsWindow
-            onClose={() => closeWindow('blogs')}
-            onFocus={() => handleFocus('blogs')}
-            zIndex={getZIndex('blogs')}
-            isOpen={windowLifecycle.blogs.isOpen}
-            defaultPosition={getDefaultPosition('blogs')}
-            onDragStop={(event, data) => handleWindowDragStop('blogs', data)}
-          />
-        )}
-        {/* Footer */}
-        <div style={{ position: 'fixed', bottom: 8, left: 0, right: 0, textAlign: 'center' }}>
-          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
-            {Object.entries(mainCfg.footer.linkingIcons).map(([key, icon]) => {
-              const margin = typeof icon.margin === 'number' ? icon.margin : 0;
-              const sizeStyle = {
-                width: icon.width + 'px',
-                height: icon.height + 'px'
-              };
-              return (
-                <div
-                  key={key}
-                  style={{
-                    ...sizeStyle,
-                    margin: margin + 'px',
-                    cursor: icon.url ? 'pointer' : 'default',
-                    transition: 'transform 0.2s ease',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center'
-                  }}
-                  onClick={() => {
-                    if (icon.url) {
-                      window.open(icon.url, '_blank', 'noopener,noreferrer');
-                    }
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.05)')}
-                  onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
-                >
-                  <img
-                    src={icon.source}
-                    alt={key}
-                    style={{ width: '100%', height: '100%' }}
-                  />
-                </div>
-              );
-            })}
-          </div>
-          <div style={{ fontSize: mainCfg.footer.description.fontSize, color: mainCfg.footer.description.color, background: mainCfg.footer.description.bg, fontWeight: mainCfg.footer.description.fontWeight }}>
-            {mainCfg.footer.description.text}
-          </div>
-        </div>
-        {/* Dark mode button placeholder */}
-        {/* <button style={{ position: 'fixed', top: 12, right: 12 }}>dark</button> */}
       </main>
     </>
   );

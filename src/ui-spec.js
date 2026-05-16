@@ -1,147 +1,82 @@
 export default {
   positioning: {
-    appearanceToggle: { x: 20, y: 20 },
-    about: { x: -160, y: 340 },
-    work: { x: 360, y: -140 },
-    links: { x: -200, y: 200 },
-    contact: { x: 200, y: 40 },
-    faq: { x: 800, y: 200 },
+    about:  { x: -160, y: 340 },
     museum: { x: -380, y: -20 },
-    blogs: { x: 440, y: 40 }
+    posts:  { x: -400, y: -200 },
+    faq:    { x: 400, y: 200 }
   },
-  theme: {
-    light: {
-      mainBg: 'transparent',
-      windowBg: '#F9F5D7',
-      titleBarBg: '#EBDBB2',
-      titleColor: '#000000',
-      textColor: '#333333',
-      accentColor: '#32117C',
-      dividerColor: '#675F56',
-      frameStrokeColor: '#675F56',
-      footerTextColor: '#333333',
-      footerBg: 'transparent',
-      subtleBg: '#EBDBB2',
-      cardSurface: '#FFFFFF',
-      buttonBg: '#EBDBB2',
-      buttonTextColor: '#333333',
-      buttonBorderColor: '#675F56',
-      placeholderTextColor: '#333333',
-      homePrimaryTextColor: '#333333',
-      homeAccentTextColor: '#32117C',
-      homeSupportingTextColor: '#333333',
-      aboutQuoteColor: '#333333',
-      faqQuestionBackground: '#DBDBDB',
-      faqQuestionBorderColor: '#DBDBDB',
-      mainBackgroundImage: '/sources/img/main/lighten.webp',
-      museumBackgroundImage: '/sources/img/museum/sunrise.webp',
-      museumBackgroundOverlay: 'rgba(255, 255, 255, 0.6)',
-      contactBackgroundImage: '/sources/img/contact/c.pissarro_1878.webp',
-      contactBackgroundOverlay: 'rgba(255, 255, 255, 0.6)',
-      appearanceToggleIcon: '/sources/ico/main/toggle/moon.svg',
-      homeAboutIcon: '/sources/ico/home/light/about.svg',
-      homeWorkIcon: '/sources/ico/home/light/work.svg',
-      homeLinksIcon: '/sources/ico/home/light/links.svg',
-      homeFaqIcon: '/sources/ico/home/light/faq.svg',
-      homeMuseumIcon: '/sources/ico/home/light/museum.svg',
-      homeBlogsIcon: '/sources/ico/home/light/blogs.svg',
-      footerYoutubeIcon: '/sources/ico/main/footer/light/utub.svg',
-      footerLinkedinIcon: '/sources/ico/main/footer/light/edin.svg',
-      footerGithubIcon: '/sources/ico/main/footer/light/gubhit.svg'
-    },
-    dark: {
-      mainBg: 'transparent',
-      windowBg: '#0C161F',
-      titleBarBg: '#1A2C44',
-      titleColor: '#FFFFFF',
-      textColor: '#EEEEEE',
-      accentColor: '#A7ECF3',
-      dividerColor: '#DBDBDB',
-      frameStrokeColor: '#FFFFFF',
-      footerTextColor: '#EEEEEE',
-      footerBg: 'transparent',
-      subtleBg: '#1A2C44',
-      cardSurface: '#152334',
-      buttonBg: '#325387',
-      buttonTextColor: '#FFFFFF',
-      buttonBorderColor: '#FFFFFF',
-      placeholderTextColor: '#D7D7DE',
-      homePrimaryTextColor: '#FFFFFF',
-      homeAccentTextColor: '#A7ECF3',
-      homeSupportingTextColor: '#EEEEEE',
-      aboutQuoteColor: '#FFFFFF',
-      faqQuestionBackground: '#325387',
-      faqQuestionBorderColor: '#325387',
-      mainBackgroundImage: '/sources/img/main/darkried.webp',
-      museumBackgroundImage: '/sources/img/museum/blooming.webp',
-      museumBackgroundOverlay: 'rgba(12, 18, 28, 0.4)',
-      contactBackgroundImage: '/sources/img/contact/wallpaper.webp',
-      contactBackgroundOverlay: 'rgba(12, 18, 28, 0.6)',
-      appearanceToggleIcon: '/sources/ico/main/toggle/sun.svg',
-      homeAboutIcon: '/sources/ico/home/dark/about.svg',
-      homeWorkIcon: '/sources/ico/home/dark/work.svg',
-      homeLinksIcon: '/sources/ico/home/dark/links.svg',
-      homeFaqIcon: '/sources/ico/home/dark/faq.svg',
-      homeMuseumIcon: '/sources/ico/home/dark/museum.svg',
-      homeBlogsIcon: '/sources/ico/home/dark/blogs.svg',
-      footerYoutubeIcon: '/sources/ico/main/footer/dark/utub.svg',
-      footerLinkedinIcon: '/sources/ico/main/footer/dark/edin.svg',
-      footerGithubIcon: '/sources/ico/main/footer/dark/gubhit.svg'
-    }
+
+  // ─── Yugure Sakura (夕暮れ桜) — single palette ───
+  palette: {
+    mainBg: 'transparent',
+    windowBg: '#F5E6CC',            // washi paper under lantern light
+    titleBarBg: '#DEBA8C',          // golden sky just at horizon
+    titleColor: '#2C1C0C',          // sumi ink — deep warm brown-black
+    textColor: '#2C1C0C',
+    accentColor: '#C47A55',         // sakura petal lit by dusk
+    dividerColor: '#B8926A',        // branch silhouette in evening
+    frameStrokeColor: '#B8926A',
+    footerTextColor: '#2C1C0C',
+    footerBg: 'transparent',
+    subtleBg: '#E8C898',            // fallen petals in last light
+    cardSurface: '#FAF0E2',         // cream with amber warmth
+    buttonBg: '#DEBA8C',
+    buttonTextColor: '#2C1C0C',
+    buttonBorderColor: '#B8926A',
+    placeholderTextColor: '#B09878', // faded wood
+    homePrimaryTextColor: '#2C1C0C',
+    homeAccentTextColor: '#C47A55',
+    homeSupportingTextColor: '#7A5838', // bark shadow in evening
+    aboutQuoteColor: '#7A5838',
+    faqQuestionBackground: '#E8C898',
+    faqQuestionBorderColor: '#C47A55',
+    mainBackgroundImage: '/sources/img/main/yugure.webp',
+    homeAboutIcon:      '/sources/ico/home/yugure/about.svg',
+    homePostsIcon:      '/sources/ico/home/yugure/posts.svg',
+    homeFaqIcon:        '/sources/ico/home/yugure/faq.svg',
+    homeMuseumIcon:     '/sources/ico/home/yugure/museum.svg',
+    // footerYoutubeIcon:  '/sources/ico/main/footer/dark/utub.svg',
+    // footerLinkedinIcon: '/sources/ico/main/footer/dark/edin.svg',
+    // footerGithubIcon:   '/sources/ico/main/footer/dark/gubhit.svg'
   },
+
   main: {
     backgroundImage: 'mainBackgroundImage',
     favicon: '/favicon.ico',
-    darkMode: {
-      enabled: true,
-      icon: 'appearanceToggleIcon',
-      iconSize: 32,
-      frameSize: 64,
-      positionKey: 'appearanceToggle',
-      tooltip: 'Toggle theme',
-      button: {
-        size: 64,
-        borderRadius: 32,
-        background: 'titleBarBg',
-        color: 'titleColor',
-        border: '2px solid frameStrokeColor',
-        shadow: '0 4px 12px rgba(0, 0, 0, 0.25)'
-      }
-    },
-    footer: {
-      linkingIcons: {
-        youtubeIcon:  { width: 32, height: 32, margin: 4, source: 'footerYoutubeIcon', url: 'https://youtube.com/@lbee2012/' },
-        linkedinIcon: { width: 32, height: 32, margin: 4, source: 'footerLinkedinIcon', url: 'https://linkedin.com/in/lbee2012/' },
-        githubIcon:   { width: 32, height: 32, margin: 4, source: 'footerGithubIcon', url: 'https://github.com/lbee2012/' },
-      },
-      description: {
-        text: '© 2025 Long Hoang (Eric Hy)',
-        fontSize: '1rem',
-        fontWeight: 'bold',
-        paddingTop: 4,
-        color: 'footerTextColor',
-        bg: 'footerBg'
-      }
-    }
+    // footer: {
+    //   linkingIcons: {
+    //     youtubeIcon:  { width: 32, height: 32, margin: 4, source: 'footerYoutubeIcon', url: 'https://youtube.com/@lbee2012/' },
+    //     linkedinIcon: { width: 32, height: 32, margin: 4, source: 'footerLinkedinIcon', url: 'https://linkedin.com/in/lbee2012/' },
+    //     githubIcon:   { width: 32, height: 32, margin: 4, source: 'footerGithubIcon', url: 'https://github.com/lbee2012/' },
+    //   },
+    //   description: {
+    //     text: '© 2026 Long HOANG',
+    //     fontSize: '1rem',
+    //     fontWeight: 'bold',
+    //     paddingTop: 4,
+    //     color: 'footerTextColor',
+    //     bg: 'footerBg'
+    //   }
+    // }
   },
+
   home: {
     window: { width: 800, height: 600, stroke: 4, bg: 'windowBg', radius: 10, overflowHidden: true },
     titleBar: { height: 60, padding: [0, 30, 0, 30], bg: 'titleBarBg' },
     titleText: { fontSize: '1.5rem', fontWeight: 'bold', color: 'titleColor' },
     contentArea: { height: 540, padding: [80, 0, 20, 0], bg: 'windowBg' },
-  mainText: { fontSize: '5rem', fontWeight: 'bold', colors: ['homePrimaryTextColor', 'homeAccentTextColor'], marginLeft: 0 },
-  supportingText: { fontSize: '2rem', fontWeight: 'bold', color: 'homeSupportingTextColor', marginTop: 20, marginBottom: 100 },
+    mainText: { fontSize: '5rem', fontWeight: 'bold', colors: ['homePrimaryTextColor', 'homeAccentTextColor'], marginLeft: 0 },
+    supportingText: { fontSize: '2rem', fontWeight: 'bold', color: 'homeSupportingTextColor', marginTop: 20, marginBottom: 100 },
     navigationIcons: {
       aboutIcon:  { width: 80, height: 120, margin: 10, source: 'homeAboutIcon' },
-      workIcon:   { width: 80, height: 120, margin: 10, source: 'homeWorkIcon' },
-      linksIcon:  { width: 80, height: 120, margin: 10, source: 'homeLinksIcon' },
-      faqIcon:    { width: 80, height: 120, margin: 10, source: 'homeFaqIcon' },
       museumIcon: { width: 80, height: 120, margin: 10, source: 'homeMuseumIcon' },
-      blogsIcon:  { width: 80, height: 120, margin: 10, source: 'homeBlogsIcon' },
+      postsIcon:  { width: 80, height: 120, margin: 10, source: 'homePostsIcon' },
+      faqIcon:    { width: 80, height: 120, margin: 10, source: 'homeFaqIcon' },
     },
     iconImage: { width: 80, height: 80 },
     iconLabel: { width: 80, height: 40, fontSize: '1.25rem', fontWeight: 'bold', color: 'textColor' },
   },
+
   about: {
     window: { width: 800, height: 600, stroke: 4, bg: 'windowBg', radius: 10, overflowHidden: true },
     titleBar: { height: 60, padding: [0, 30, 0, 30], bg: 'titleBarBg' },
@@ -150,76 +85,11 @@ export default {
     contentArea: { height: 540, padding: [20, 40, 0, 40] },
     profileImage: { width: 150, height: 150, radius: 75, margin: [20, 20, 20, 60], source: '/sources/img/about/cn_mel.webp' },
     profileName: { fontSize: '2rem', fontWeight: 'bold', color: 'accentColor', margin: [50, 0, 0, 20] },
-  profileQuote: { fontSize: '1.5rem', fontWeight: 'bold', color: 'aboutQuoteColor', margin: [0, 0, 0, 20] },
-  divider: { offsetLeft: -40, width: 800, borderWidth: 0.5, color: 'dividerColor', opacity: 0.5, margin: [10, 0, 15, 0] },
+    profileQuote: { fontSize: '1.5rem', fontWeight: 'bold', color: 'aboutQuoteColor', margin: [0, 0, 0, 20] },
+    divider: { offsetLeft: -40, width: 800, borderWidth: 0.5, color: 'dividerColor', opacity: 0.5, margin: [10, 0, 15, 0] },
     textStyles: { bodyText: { fontSize: '1rem', color: 'textColor', marginLeft: 40 }, headingText: { fontSize: '2rem', color: 'textColor' } },
   },
-  work: {
-    window: { width: 1000, height: 600, stroke: 4, bg: 'windowBg', radius: 10, overflowHidden: true },
-    titleBar: { height: 60, padding: [0, 30, 0, 30], bg: 'titleBarBg' },
-    titleText: { fontSize: '1.5rem', fontWeight: 'bold', color: 'titleColor' },
-    closeButton: { fontSize: '1.5rem', fontWeight: 'bold', color: 'titleColor' },
-    contentArea: { height: 540, padding: [20, 40, 0, 40] },
-    arch: { 
-      sectionTitle: { fontSize: '1.25rem', fontWeight: 'bold', color: 'titleColor', margin: [0, 0, 0, 0] }, 
-      contentArea: { padding: [20, 20, 40, 20] }, 
-      spacing: { marginBottom: 20 } },
-    aep: {
-      sectionTitle: { fontSize: '1.25rem', fontWeight: 'bold', color: 'titleColor', margin: [0, 0, 0, 0] },
-      contentArea: { padding: [20, 20, 40, 20] },
-      spacing: { marginBottom: 20 },
-      videoPlaceholder: { backgroundColor: 'subtleBg', borderRadius: 5, fontSize: '1rem', color: 'textColor' },
-      videoGrid: { gap: 20 },
-      videoItems: {
-        video1: { width: 430, height: 242, showDimensions: false, source: '/sources/vid/work/snhat.mp4' },
-        video2: { width: 430, height: 242, showDimensions: false, source: '/sources/vid/work/galazy.mp4' },
-        video3: { width: 253, height: 450, showDimensions: false, source: '/sources/vid/work/cube.mp4' },
-        video4: { width: 338, height: 450, showDimensions: false, source: '/sources/vid/work/unlockit.mp4' },
-        video5: { width: 253, height: 450, showDimensions: false, source: '/sources/vid/work/acye.mp4' },
-      },
-      playbackSettings: { autoplay: false, muted: true, loop: false, controls: true, preload: 'metadata', objectFit: 'cover' }
-    },
-    development: { 
-      sectionTitle: { fontSize: '1.25rem', fontWeight: 'bold', color: 'titleColor', margin: [0, 0, 0, 0] }, 
-      contentArea: { padding: [20, 20, 40, 20] }, 
-      descriptionText: { margin: 0, paddingLeft: 20, fontSize: '1rem', color: 'textColor' }, 
-      repositoryLink: { marginTop: 10, fontSize: '1rem', color: 'textColor' } 
-    }
-  },
-  links: {
-    window: { width: 400, height: 400, stroke: 4, bg: 'windowBg', radius: 10, overflowHidden: true },
-    titleBar: { height: 60, padding: [0, 30, 0, 30], bg: 'titleBarBg' },
-    titleText: { fontSize: '1.5rem', fontWeight: 'bold', color: 'titleColor' },
-    closeButton: { fontSize: '1.5rem', fontWeight: 'bold', color: 'titleColor' },
-    contentArea: { height: 340, margin: [5, 20, 5, 20] },
-    groupLinks: {
-      discord:  { width: 100, height: 120, padding: [10, 5, 0, 5], source: '/sources/ico/links/discord.webp',  url: 'https://discord.com/users/316929458546409475/' },
-      telegram: { width: 100, height: 120, padding: [10, 5, 0, 5], source: '/sources/ico/links/telegram.webp', url: 'https://t.me/lbee2012/' },
-      linkedin: { width: 100, height: 120, padding: [10, 5, 0, 5], source: '/sources/ico/links/linkedin.webp', url: 'https://linkedin.com/in/lbee2012/' },
-      github:   { width: 100, height: 120, padding: [10, 5, 0, 5], source: '/sources/ico/links/github.webp',   url: 'https://github.com/lbee2012/' },
-      mail:     { width: 100, height: 120, padding: [10, 5, 0, 5], source: '/sources/ico/links/email.webp' },
-      whatsapp: { width: 100, height: 120, padding: [10, 5, 0, 5], source: '/sources/ico/links/whatsapp.webp', url: 'https://wa.me/84947448325/' },
-    },
-    groupIcon: { width: 80, height: 80 },
-    groupLabel: { width: 100, height: 40, fontSize: '1.25rem', fontWeight: 'bold', color: 'textColor' },
-    descriptionContainer: { width: 340, height: 40, marginTop: 10, radius: 5, bg: 'cardSurface', stroke: 2, strokeColor: 'frameStrokeColor' },
-    descriptionText: { fontSize: '1rem', color: 'textColor' },
-  },
-  contact: {
-    window: { width: 600, height: 600, stroke: 4, bg: 'windowBg', radius: 10, overflowHidden: true },
-    titleBar: { height: 60, padding: [0, 30, 0, 30], bg: 'titleBarBg' },
-    titleText: { fontSize: '1.5rem', fontWeight: 'bold', color: 'titleColor' },
-    closeButton: { fontSize: '1.5rem', fontWeight: 'bold', color: 'titleColor' },
-    contentArea: { height: 540, padding: [15, 20, 0, 20] },
-    emailTitle: { fontSize: '1.25rem', fontWeight: 'bold', color: 'titleColor' },
-    characterImage: { width: 150, height: 150, borderRadius: 75 },
-    descriptionText: { fontSize: '1rem', color: 'textColor', lineHeight: 1.5 },
-    emailText: { fontSize: '1.1rem', fontWeight: 'bold', color: 'accentColor' },
-    contactForm: { width: '100%', backgroundColor: 'cardSurface', borderRadius: 10, padding: 20, border: '2px solid subtleBg' },
-    submitButton: { backgroundColor: 'buttonBg', color: 'buttonTextColor', fontSize: '1rem', fontWeight: 'bold', padding: [10, 20], borderRadius: 5, border: '2px solid buttonBorderColor', cursor: 'pointer' },
-    backgroundImage: 'contactBackgroundImage',
-    backgroundOverlay: 'contactBackgroundOverlay'
-  },
+
   faq: {
     window: { width: 600, height: 600, stroke: 4, bg: 'windowBg', radius: 10, overflowHidden: true },
     titleBar: { height: 60, padding: [0, 30, 0, 30], bg: 'titleBarBg' },
@@ -228,67 +98,62 @@ export default {
     contentArea: { height: 540, padding: [0, 20, 0, 20] },
     scrollableArea: { height: 'calc(100% - 0px)', overflowY: 'auto' },
     expandIcon: { source: '/sources/ico/faq/arrow.webp', width: 16, height: 16, fontSize: '1rem', color: 'textColor' },
-  questionItem: { backgroundColor: 'faqQuestionBackground', margin: [20, 0, 20, 0], padding: [17, 20, 17, 20], borderRadius: 5, fontSize: '1.25rem', fontWeight: 'bold', color: 'textColor', border: '2px solid faqQuestionBorderColor' },
-  questionAnswer: { backgroundColor: 'windowBg', margin: [-20, 0, 20, 0], padding: [15, 20, 15, 20], border: '2px solid faqQuestionBorderColor', borderTop: 'none', borderRadius: '0 0 5px 5px', fontSize: '1rem', color: 'textColor' },
+    questionItem: { backgroundColor: 'faqQuestionBackground', margin: [20, 0, 20, 0], padding: [17, 20, 17, 20], borderRadius: 5, fontSize: '1.25rem', fontWeight: 'bold', color: 'textColor', border: '2px solid faqQuestionBorderColor' },
+    questionAnswer: { backgroundColor: 'windowBg', margin: [-20, 0, 20, 0], padding: [15, 20, 15, 20], border: '2px solid faqQuestionBorderColor', borderTop: 'none', borderRadius: '0 0 5px 5px', fontSize: '1rem', color: 'textColor' },
     toggleCheckbox: { position: 'absolute', opacity: 0, cursor: 'pointer' }
   },
+
   museum: {
     window: { width: 1000, height: 800, stroke: 4, bg: 'windowBg', radius: 10, overflowHidden: true },
     titleBar: { height: 60, padding: [0, 30, 0, 30], bg: 'titleBarBg' },
     titleText: { fontSize: '1.5rem', fontWeight: 'bold', color: 'titleColor' },
     closeButton: { fontSize: '1.5rem', fontWeight: 'bold', color: 'titleColor' },
     contentArea: { height: 740, padding: [20, 40, 20, 40] },
-  backgroundImage: 'museumBackgroundImage',
-  backgroundOverlay: 'museumBackgroundOverlay',
-    sectionTitle: { fontSize: '1.5rem', fontWeight: 'bold', color: 'titleColor', margin: [0, 0, 0, 0] },
-    sectionSubTitle: { fontSize: '0.75rem', fontWeight: 'normal', color: 'textColor', margin: [0, 0, 0, 20] },
-    sectionContent: { margin: [20, 20, 40, 20] },
+    sectionTitle:    { fontSize: '1.5rem',  fontWeight: 'bold',   color: 'titleColor', margin: [0, 0, 0, 0] },
+    sectionSubTitle: { fontSize: '0.75rem', fontWeight: 'normal', color: 'textColor',  margin: [0, 0, 0, 20] },
+    sectionContent:  { margin: [20, 20, 40, 20] },
     modalOverlay: { position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', backgroundColor: 'rgba(0, 0, 0, 0.85)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, cursor: 'zoom-out' },
     modalContent: { maxWidth: '90vw', maxHeight: '90vh', display: 'flex', flexDirection: 'column', alignItems: 'center', cursor: 'zoom-out' },
     modalImage: { width: 'auto', height: '60vh', objectFit: 'contain', borderRadius: 10, marginBottom: 20, cursor: 'zoom-out' },
     modalDescription: { backgroundColor: 'windowBg', padding: 20, borderRadius: 10, maxWidth: 900, fontSize: '1rem', color: 'textColor', lineHeight: 1.5, whiteSpace: 'pre-line' },
-    books: { 
-      sectionTitle: { fontSize: '1.25rem', fontWeight: 'bold', color: 'titleColor' }, 
-      itemImage: { width: 300, height: 225, radius: 10 }, 
-      item1: { source: '/sources/img/museum/book/atomic_habits_vie.webp' }, 
-      item2: { source: '/sources/img/museum/book/deep_work_vie.webp' }, 
-      itemDescription: { fontSize: '1rem', fontWeight: 'normal', color: 'textColor', marginSide: 40 }, 
-      itemFrame1: { width: 880, height: 225, marginBottom: 40 }, 
-      itemFrame2: { width: 880, height: 225 } },
+    books: {
+      sectionTitle:    { fontSize: '1.25rem', fontWeight: 'bold',   color: 'titleColor' },
+      itemImage:       { width: 300, height: 225, radius: 10 },
+      item1:           { source: '/sources/img/museum/book/atomic_habits_vie.webp' },
+      item2:           { source: '/sources/img/museum/book/deep_work_vie.webp' },
+      itemDescription: { fontSize: '1rem', fontWeight: 'normal', color: 'textColor', marginSide: 40 },
+      itemFrame1:      { width: 880, height: 225, marginBottom: 40 },
+      itemFrame2:      { width: 880, height: 225 }
+    },
     techs: {
       sectionTitle: { fontSize: '1.25rem', fontWeight: 'bold', color: 'titleColor' },
+      imageDir: '/sources/img/museum/tech',
       deviceImage: { width: 205, height: 205, spacing: 20, borderRadius: 10, backgroundColor: 'subtleBg', cursor: 'zoom-in' },
-      totalSlots: 24,
-      device1: { source: '/sources/img/museum/tech/device1/gen_1st.webp' },
-      device2: { source: '/sources/img/museum/tech/device2/gen_8th.webp' },
-      device3: { source: '/sources/img/museum/tech/device3/air_4.webp' },
-      device4: { source: '/sources/img/museum/tech/device4/air_5.webp' },
-      device5: { source: '/sources/img/museum/tech/device5/an515-45.webp' },
-      device6: { source: '/sources/img/museum/tech/device6/shark_x3.webp' },
-      device7: { source: '/sources/img/museum/tech/device7/za68_pro.webp' },
-      device8: { source: '/sources/img/museum/tech/device8/moondrop_space_travel.webp' },
-      device9: { source: '/sources/img/museum/tech/device9/hyperone_gen_2_with_silentium.webp' },
-      device10: { source: '/sources/img/museum/tech/device10/m575s.webp' },
-      device11: { source: '/sources/img/museum/tech/device11/seiko_idk.webp' },
-      device12: { source: '/sources/img/museum/tech/device12/x508fa.webp' },
-      device13: { source: '/sources/img/museum/tech/device13/cordless_trackman_wheel.webp' },
-      device14: { source: '/sources/img/museum/tech/device14/em01_white_rgb-ring.webp' },
-      device15: { source: '/sources/img/museum/tech/device15/hhkb_snow_type-s.webp' },
-      device16: { source: '/sources/img/museum/tech/device16/lg_23ea63.webp' },
-      device17: { source: '/sources/img/museum/tech/device17/dretec_pomodoro_timer.webp' },
-      device18: { source: '/sources/img/museum/tech/device18/ibm_r51e.webp' },
-      device19: { source: '/sources/img/museum/tech/device19/unknown.webp' },
-      device20: { source: '/sources/img/museum/tech/device20/unknown.webp' },
-      device21: { source: '/sources/img/museum/tech/device21/unknown.webp' },
-      device22: { source: '/sources/img/museum/tech/device22/unknown.webp' },
-      device23: { source: '/sources/img/museum/tech/device23/unknown.webp' },
-      device24: { source: '/sources/img/museum/tech/device24/unknown.webp' },
     },
-    diy: { sectionTitle: { fontSize: '1.25rem', fontWeight: 'bold', color: 'titleColor' } },
-    achievements: { sectionTitle: { fontSize: '1.25rem', fontWeight: 'bold', color: 'titleColor' }, gameFrame1: { width: 880, height: 225, marginBottom: 40 }, gameFrame2: { width: 880, height: 208 }, gameImage1: { width: 300, height: 225, borderRadius: 10, source: '/sources/img/museum/game/free_fire.webp' }, gameImage2: { width: 300, height: 208, borderRadius: 10, source: '/sources/img/museum/game/arena_of_valor.webp' }, gameTitle: { fontSize: '1.25rem', fontWeight: 'bold', color: 'titleColor', margin: [20, 0, 5, 40] }, gameDescription: { fontSize: '1rem', fontWeight: 'normal', color: 'textColor', margin: [5, 0, 0, 40] } },
+    effects: {
+      sectionTitle: { fontSize: '1.5rem', fontWeight: 'bold', color: 'titleColor', margin: [0, 0, 0, 0] },
+      contentArea:  { padding: [20, 20, 40, 20] },
+      spacing:      { rowGap: 20, columnGap: 20, rowHeight: 240 },
+      videoItems: [
+        { key: 'galazy',   title: 'galazy',   source: '/sources/vid/work/galazy.mp4',   aspectRatio: '16 / 9', row: 1, position: 0 },
+        { key: 'twilight', title: 'twilight', source: '/sources/vid/work/twilight.mp4', aspectRatio: '16 / 9', row: 1, position: 1 },
+      ],
+      playbackSettings: { autoplay: false, muted: true, loop: false, controls: true, preload: 'auto', objectFit: 'cover' }
+    },
+    diy:          { sectionTitle: { fontSize: '1.25rem', fontWeight: 'bold', color: 'titleColor' } },
+    achievements: {
+      sectionTitle:   { fontSize: '1.25rem', fontWeight: 'bold', color: 'titleColor' },
+      gameFrame1:     { width: 880, height: 225, marginBottom: 40 },
+      gameFrame2:     { width: 880, height: 208 },
+      gameImage1:     { width: 300, height: 225, borderRadius: 10, source: '/sources/img/museum/game/free_fire.webp' },
+      gameImage2:     { width: 300, height: 208, borderRadius: 10, source: '/sources/img/museum/game/arena_of_valor.webp' },
+      gameTitle:       { fontSize: '1.25rem', fontWeight: 'bold',   color: 'titleColor', margin: [20, 0, 5, 40] },
+      gameDescription: { fontSize: '1rem',    fontWeight: 'normal', color: 'textColor',  margin: [5,  0, 0, 40] }
+    },
     inspirations: { sectionTitle: { fontSize: '1.25rem', fontWeight: 'bold', color: 'titleColor' } },
   },
-  blogs: {
+
+  posts: {
     window: { width: 600, height: 400, stroke: 4, bg: 'windowBg', radius: 10, overflowHidden: true },
     titleBar: { height: 60, padding: [0, 30, 0, 30], bg: 'titleBarBg' },
     titleText: { fontSize: '1.5rem', fontWeight: 'bold', color: 'titleColor' },

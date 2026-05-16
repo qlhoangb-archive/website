@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import Draggable from 'react-draggable';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -19,6 +19,7 @@ export default function AboutWindow({
   const [content, setContent] = useState('Loading…');
 
   const handleFocus = () => onFocus();
+  const nodeRef = useRef(null);
   const { isDragging, handleDragStart, handleDragStop } = useDragState(handleFocus, onDragStop);
   const frameStroke = cfg.window.strokeColor || palette.frameStrokeColor || '#000000';
 
@@ -30,8 +31,9 @@ export default function AboutWindow({
   }, []);
 
   return (
-    <Draggable handle=".handle" defaultPosition={defaultPosition} onStart={handleDragStart} onStop={handleDragStop}>
+    <Draggable nodeRef={nodeRef} handle=".handle" defaultPosition={defaultPosition} onStart={handleDragStart} onStop={handleDragStop}>
       <div
+        ref={nodeRef}
         onMouseDown={handleFocus}
         className={`window-frame ${isDragging ? 'window-dragging' : ''} ${isOpen ? 'window-open' : 'window-closed'}`}
         style={{
@@ -131,7 +133,7 @@ export default function AboutWindow({
                   marginBottom: cfg.profileName.margin[2] + 'px',
                   marginLeft: cfg.profileName.margin[3] + 'px'
                 }}
-              >Quy Long Hoang</div>
+              >Quy Long HOANG</div>
               <div
                 style={{
                   fontSize: cfg.profileQuote.fontSize,
@@ -143,7 +145,7 @@ export default function AboutWindow({
                   marginLeft: cfg.profileQuote.margin[3] + 'px'
                 }}
               >
-                where is my quality?<br/>MMT Co., Ltd.
+                where is ma quality?<br/>MMT Co., Ltd.
               </div>
             </div>
           </div>

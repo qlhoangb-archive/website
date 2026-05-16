@@ -1,11 +1,59 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import Draggable from 'react-draggable';
 import { useTheme } from '../theme/ThemeContext';
 import { useThemedSpec } from '../theme/useThemedSpec';
 import { useDragState } from '../hooks/useDragState';
-import { DEFAULT_MUSEUM_DESCRIPTION, getMuseumDescription } from '../data/museum-text';
+import { DEFAULT_TECH_DESCRIPTION, TECH_ITEMS, getTechDescription } from '../data/tech-desc';
 
-export default function MuseumWindow({
+function MuseumEffectsRow({ effectsCfg }) {
+  const videoItems = (effectsCfg.videoItems || []).slice(0, 2);
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: effectsCfg.spacing?.rowGap ? effectsCfg.spacing.rowGap + 'px' : '20px', height: '240px' }}>
+      <div
+        style={{
+          display: 'flex',
+          height: effectsCfg.spacing?.rowHeight ? effectsCfg.spacing.rowHeight + 'px' : '240px',
+          gap: effectsCfg.spacing?.columnGap ? effectsCfg.spacing.columnGap + 'px' : '20px',
+          alignItems: 'stretch'
+        }}
+      >
+        {videoItems.map((item) => (
+          <div
+            key={item.key}
+            style={{
+              aspectRatio: item.aspectRatio,
+              overflow: 'hidden',
+              borderRadius: '10px',
+              backgroundColor: '#000',
+              flex: '0 0 auto',
+              height: '100%'
+            }}
+          >
+            <video
+              src={item.source}
+              title={item.title}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: effectsCfg.playbackSettings?.objectFit || 'cover',
+                display: 'block'
+              }}
+              controls={effectsCfg.playbackSettings?.controls ?? true}
+              autoPlay={effectsCfg.playbackSettings?.autoplay ?? false}
+              muted={effectsCfg.playbackSettings?.muted ?? true}
+              loop={effectsCfg.playbackSettings?.loop ?? false}
+              preload={effectsCfg.playbackSettings?.preload || 'auto'}
+              playsInline
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function MuseumWindow({
   onClose,
   onFocus = () => {},
   zIndex = 1,
@@ -14,22 +62,19 @@ export default function MuseumWindow({
   onDragStop = () => {}
 }) {
   const cfg = useThemedSpec('museum');
+  const effectsCfg = cfg.effects || {};
   const { palette } = useTheme();
   const [zoomedImage, setZoomedImage] = useState(null);
   const handleFocus = () => onFocus();
+  const nodeRef = useRef(null);
   const { isDragging, handleDragStart, handleDragStop } = useDragState(handleFocus, onDragStop);
   const frameStroke = cfg.window.strokeColor || palette.frameStrokeColor || '#000000';
-  const backgroundOverlay = cfg.backgroundOverlay || 'rgba(0, 0, 0, 0)';
-  const backgroundImageValue = cfg.backgroundImage
-    ? `linear-gradient(${backgroundOverlay}, ${backgroundOverlay}), url(${cfg.backgroundImage})`
-    : undefined;
 
-  const handleImageClick = (imageIndex, imageSrc) => {
+  const handleImageClick = (item, imageSrc) => {
     if (!imageSrc) return;
 
-    const deviceKey = `device${imageIndex}`;
-    const description = getMuseumDescription(deviceKey) || DEFAULT_MUSEUM_DESCRIPTION;
-    setZoomedImage({ index: imageIndex, src: imageSrc, description });
+    const description = getTechDescription(item.key) || DEFAULT_TECH_DESCRIPTION;
+    setZoomedImage({ index: item.order, src: imageSrc, description });
   };
 
   const handleModalClose = () => {
@@ -38,8 +83,9 @@ export default function MuseumWindow({
 
   return (
     <>
-      <Draggable handle=".handle" defaultPosition={defaultPosition} onStart={handleDragStart} onStop={handleDragStop}>
+      <Draggable nodeRef={nodeRef} handle=".handle" defaultPosition={defaultPosition} onStart={handleDragStart} onStop={handleDragStop}>
         <div
+          ref={nodeRef}
           onMouseDown={handleFocus}
           className={`window-frame ${isDragging ? 'window-dragging' : ''} ${isOpen ? 'window-open' : 'window-closed'}`}
           style={{
@@ -48,10 +94,6 @@ export default function MuseumWindow({
             height: cfg.window.height + 'px',
             zIndex,
             backgroundColor: cfg.window.bg,
-            backgroundImage: backgroundImageValue,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat',
             border: cfg.window.stroke + 'px solid ' + frameStroke,
             borderRadius: cfg.window.radius + 'px',
             display: 'flex',
@@ -134,7 +176,7 @@ export default function MuseumWindow({
                 marginLeft: cfg.sectionTitle.margin[3] + 'px'
               }}
             >
-              1. BOOKS
+              BOOKS
             </h2>
             <p
               style={{
@@ -147,7 +189,7 @@ export default function MuseumWindow({
                 marginLeft: cfg.sectionSubTitle.margin[3] + 'px'
               }}
             >
-              (jvscholzlzlz special reccs!)
+              (scholzing)
             </p>
             
             <div
@@ -260,7 +302,7 @@ export default function MuseumWindow({
             </div>
           </div>
 
-          {/* Section 2: TECHS */}
+          {/* Section 2: TECH */}
           <div>
             <h2
               style={{
@@ -273,7 +315,7 @@ export default function MuseumWindow({
                 marginLeft: cfg.sectionTitle.margin[3] + 'px'
               }}
             >
-              2. TECHS
+              TECH
             </h2>
             <p
               style={{
@@ -286,7 +328,7 @@ export default function MuseumWindow({
                 marginLeft: cfg.sectionSubTitle.margin[3] + 'px'
               }}
             >
-              (few (memorable) techs i owned // scenerily. ipad kid)
+              (stuff that shaped ma life)
             </p>
             
             <div
@@ -300,14 +342,12 @@ export default function MuseumWindow({
                 gap: cfg.techs.deviceImage.spacing + 'px'
               }}
             >
-              {Array.from({ length: cfg.techs.totalSlots || 16 }, (_, index) => index + 1).map((num) => {
-                const deviceKey = `device${num}`;
-                const deviceConfig = cfg.techs[deviceKey] || {};
-                const source = deviceConfig.source;
+              {TECH_ITEMS.map((item) => {
+                const source = `${cfg.techs.imageDir}/${item.fileName}`;
                 const hasImage = Boolean(source);
                 return (
                   <div
-                    key={deviceKey}
+                    key={item.key}
                     style={{
                       width: cfg.techs.deviceImage.width + 'px',
                       height: cfg.techs.deviceImage.height + 'px',
@@ -321,7 +361,7 @@ export default function MuseumWindow({
                       transition: 'transform 0.2s ease',
                       willChange: hasImage ? 'transform' : 'auto'
                     }}
-                    onClick={() => handleImageClick(num, source)}
+                    onClick={() => handleImageClick(item, source)}
                     onMouseEnter={(e) => {
                       if (hasImage) e.currentTarget.style.transform = 'scale(1.05)';
                     }}
@@ -332,7 +372,7 @@ export default function MuseumWindow({
                     {hasImage ? (
                       <img
                         src={source}
-                        alt={`Device ${num}`}
+                        alt={item.name}
                         style={{
                           width: '100%',
                           height: '100%',
@@ -350,20 +390,20 @@ export default function MuseumWindow({
             </div>
           </div>
 
-          {/* Section 3: DIY */}
+          {/* Section 3: EFFECTS */}
           <div>
             <h2
               style={{
-                fontSize: cfg.sectionTitle.fontSize,
-                fontWeight: cfg.sectionTitle.fontWeight,
-                color: cfg.sectionTitle.color,
-                marginTop: cfg.sectionTitle.margin[0] + 'px',
-                marginRight: cfg.sectionTitle.margin[1] + 'px',
-                marginBottom: cfg.sectionTitle.margin[2] + 'px',
-                marginLeft: cfg.sectionTitle.margin[3] + 'px'
+                fontSize: effectsCfg.sectionTitle?.fontSize || cfg.sectionTitle.fontSize,
+                fontWeight: effectsCfg.sectionTitle?.fontWeight || cfg.sectionTitle.fontWeight,
+                color: effectsCfg.sectionTitle?.color || cfg.sectionTitle.color,
+                marginTop: effectsCfg.sectionTitle?.margin?.[0] + 'px',
+                marginRight: effectsCfg.sectionTitle?.margin?.[1] + 'px',
+                marginBottom: effectsCfg.sectionTitle?.margin?.[2] + 'px',
+                marginLeft: effectsCfg.sectionTitle?.margin?.[3] + 'px'
               }}
             >
-              3. DIY
+              EFFECTS
             </h2>
             <p
               style={{
@@ -376,22 +416,22 @@ export default function MuseumWindow({
                 marginLeft: cfg.sectionSubTitle.margin[3] + 'px'
               }}
             >
-              (ma kingdom of hand-made products)
+              (after-effects memories)
             </p>
             
             <div
               style={{
-                marginTop: cfg.sectionContent.margin[0] + 'px',
-                marginRight: cfg.sectionContent.margin[1] + 'px',
-                marginBottom: cfg.sectionContent.margin[2] + 'px',
-                marginLeft: cfg.sectionContent.margin[3] + 'px'
+                marginTop: effectsCfg.contentArea?.padding?.[0] + 'px',
+                marginRight: effectsCfg.contentArea?.padding?.[1] + 'px',
+                marginBottom: effectsCfg.contentArea?.padding?.[2] + 'px',
+                marginLeft: effectsCfg.contentArea?.padding?.[3] + 'px'
               }}
             >
-              {/* Empty section as requested */}
+              <MuseumEffectsRow effectsCfg={effectsCfg} />
             </div>
           </div>
 
-          {/* Section 4: ACHIEVEMENTS */}
+          {/* Section 4: GAMING */}
           <div>
             <h2
               style={{
@@ -404,7 +444,7 @@ export default function MuseumWindow({
                 marginLeft: cfg.sectionTitle.margin[3] + 'px'
               }}
             >
-              4. ACHIEVEMENTS
+              GAMING
             </h2>
             <p
               style={{
@@ -417,7 +457,7 @@ export default function MuseumWindow({
                 marginLeft: cfg.sectionSubTitle.margin[3] + 'px'
               }}
             >
-              ('childhood' // who does not even play a game, huh?)
+              (old-school badges)
             </p>
             
             <div
@@ -541,7 +581,7 @@ export default function MuseumWindow({
             </div>
           </div>
 
-          {/* Section 5: INSPIRATIONS */}
+          {/* Section 5: PICS */}
           <div>
             <h2
               style={{
@@ -554,7 +594,7 @@ export default function MuseumWindow({
                 marginLeft: cfg.sectionTitle.margin[3] + 'px'
               }}
             >
-              5. INSPIRATIONS
+              PICS
             </h2>
             <p
               style={{
@@ -567,7 +607,7 @@ export default function MuseumWindow({
                 marginLeft: cfg.sectionSubTitle.margin[3] + 'px'
               }}
             >
-              (eveklyna////)
+              (found inspiring)
             </p>
             
             <div
@@ -608,3 +648,5 @@ export default function MuseumWindow({
     </>
   );
 }
+
+export default MuseumWindow;

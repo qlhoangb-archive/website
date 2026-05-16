@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import Draggable from 'react-draggable';
 import { useTheme } from '../theme/ThemeContext';
 import { useThemedSpec } from '../theme/useThemedSpec';
 import { useDragState } from '../hooks/useDragState';
+import { FAQ_QNA } from '../data/faq-qna';
 
 export default function FaqWindow({
   onClose,
@@ -17,6 +18,7 @@ export default function FaqWindow({
   const [expandedItems, setExpandedItems] = useState({});
 
   const handleFocus = () => onFocus();
+  const nodeRef = useRef(null);
   const { isDragging, handleDragStart, handleDragStop } = useDragState(handleFocus, onDragStop);
   const frameStroke = cfg.window.strokeColor || palette.frameStrokeColor || '#000000';
 
@@ -27,90 +29,12 @@ export default function FaqWindow({
     }));
   };
 
-  const faqItems = [
-    {
-      question: "WHO is me?",
-      answer: [
-        "- origin: vietnamese guy",
-        "- birthday: dec-20. 2007",
-        "  - i often joke as i borned in '2012' // as vietnamese, we mostly/officially use DD/MM/YYYY // ma dob would be writen as '20/12'",
-        "- gender: undetermined yet"
-      ]
-    },
-    {
-      question: "WHERE my location?",
-      answer: [
-        "- currently living: Hanoi City - Vietnam's Capital",
-        "- ordinary from:",
-        "  - Hoanh Nha, Giao Thuy, Giao Tien, Nam Dinh prc.",
-        "  - Kien Xuong, Thai Binh prc."
-      ]
-    },
-    {
-      question: "WHICH my degrees?",
-      answer: [
-        "- FPT PolySchool // 2022 - 2025.",
-        "  - affiliated w FPT University.",
-        "  - GPA: 3.86/4.0 ~5%",
-        "- FPT University - Hoa Lac camp // 2025 - 2028 // Computer Engineering",
-        "- Master? // definitely i would! but unsured y:?",
-      ]
-    },
-    {
-      question: "WHY this website?",
-      answer: [
-        "- inspired by Shar // youtube.com/sharyap.",
-        "- sharyap.com is sooo adorable!",
-        "  <3"
-      ]
-    },
-    {
-      question: "WHAT things involve?",
-      answer: [
-        "- home // main dir",
-        "- about // me, not/and u <3",
-        "- work // mine!",
-        "- faq // no one asked. sorry",
-        "- links // my connections",
-        "- museum // cloud-hosting exhibition",
-        "- blogs // abt my thghts, wrts, life",
-      ]
-    },
-    {
-      question: "are you grieay?",
-      answer: [
-        "- ..yea... i'm not sure :?"
-      ]
-    },
-    {
-      question: "bro u r so skibidi!",
-      answer: [
-        "- i bili: ok -_- :/"
-      ]
-    },
-    {
-      question: "wenomechainsama?",
-      answer: [
-        "- hell nah :("
-      ]
-    },
-    {
-      question: "gegagedigedagedago?",
-      answer: [
-        "- everyday i'm shuffling!"
-      ]
-    },
-    {
-      question: "do you btw!?",
-      answer: [
-        "- nah. i use arch btw.",
-      ]
-    }
-  ];
+  const faqItems = FAQ_QNA;
 
   return (
-    <Draggable handle=".handle" defaultPosition={defaultPosition} onStart={handleDragStart} onStop={handleDragStop}>
+    <Draggable nodeRef={nodeRef} handle=".handle" defaultPosition={defaultPosition} onStart={handleDragStart} onStop={handleDragStop}>
       <div
+        ref={nodeRef}
         onMouseDown={handleFocus}
         className={`window-frame ${isDragging ? 'window-dragging' : ''} ${isOpen ? 'window-open' : 'window-closed'}`}
         style={{
@@ -151,7 +75,7 @@ export default function FaqWindow({
               color: cfg.titleText.color
             }}
           >
-            no-one-asked questions
+            self-qna
           </span>
           <button
             onMouseDown={e => e.stopPropagation()}
