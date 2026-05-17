@@ -18,9 +18,9 @@ export default function App({ Component, pageProps }) {
 
   // Background music — autoplays or starts on first interaction if browser blocks
   useEffect(() => {
-    const audio = new Audio('/sources/aud/main/tsunagu.mp3');
+    const audio = new Audio('/sources/aud/main/yugure.mp3');
     audio.loop = true;
-    audio.volume = 0.4;
+    audio.volume = 1.0;
 
     const tryPlay = () => {
       audio.play().catch(() => {
