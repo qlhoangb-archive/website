@@ -1,7 +1,6 @@
 import React, { useRef, useState } from 'react';
 import Draggable from 'react-draggable';
-import { useTheme } from '../theme/ThemeContext';
-import { useThemedSpec } from '../theme/useThemedSpec';
+import { useSpec, palette } from '../utils/spec';
 import { useDragState } from '../hooks/useDragState';
 import { FAQ_QNA } from '../data/faq-qna';
 
@@ -13,8 +12,7 @@ export default function FaqWindow({
   defaultPosition = { x: 0, y: 0 },
   onDragStop = () => {}
 }) {
-  const cfg = useThemedSpec('faq');
-  const { palette } = useTheme();
+  const cfg = useSpec('faq');
   const [expandedItems, setExpandedItems] = useState({});
 
   const handleFocus = () => onFocus();

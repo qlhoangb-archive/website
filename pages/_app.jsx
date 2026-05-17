@@ -3,7 +3,6 @@ import React, { useEffect, useMemo } from 'react';
 import { JetBrains_Mono } from 'next/font/google';
 import Head from 'next/head';
 import uiSpec from '../src/ui-spec';
-import { ThemeContext } from '../src/theme/ThemeContext';
 
 // Self-host JetBrains Mono via next/font
 const jetbrainsMono = JetBrains_Mono({
@@ -18,7 +17,7 @@ export default function App({ Component, pageProps }) {
 
   // Background music — autoplays or starts on first interaction if browser blocks
   useEffect(() => {
-    const audio = new Audio('/sources/aud/main/yugure.mp3');
+    const audio = new Audio(palette.mainBackgroundAudio);
     audio.loop = true;
     audio.volume = 1.0;
 
@@ -47,18 +46,16 @@ export default function App({ Component, pageProps }) {
   }, [palette]);
 
   return (
-    <ThemeContext.Provider value={{ palette }}>
-      <div className={jetbrainsMono.className} style={{ backgroundColor: palette.mainBg, minHeight: '100vh' }}>
-        <Head>
-          <meta name="viewport" content="width=device-width, initial-scale=1" />
-          <link rel="icon" href={uiSpec.main.favicon} />
-          {criticalImagePreloads.map((href) => (
-            <link key={href} rel="preload" as="image" href={href} />
-          ))}
-          <title>erichy</title>
-        </Head>
-        <Component {...pageProps} />
-      </div>
-    </ThemeContext.Provider>
+    <div className={jetbrainsMono.className} style={{ backgroundColor: palette.mainBg, minHeight: '100vh' }}>
+      <Head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" href={uiSpec.main.favicon} />
+        {criticalImagePreloads.map((href) => (
+          <link key={href} rel="preload" as="image" href={href} />
+        ))}
+        <title>erichy</title>
+      </Head>
+      <Component {...pageProps} />
+    </div>
   );
 }

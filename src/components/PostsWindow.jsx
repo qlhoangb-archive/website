@@ -1,7 +1,6 @@
 import React, { useRef } from 'react';
 import Draggable from 'react-draggable';
-import { useTheme } from '../theme/ThemeContext';
-import { useThemedSpec } from '../theme/useThemedSpec';
+import { useSpec, palette } from '../utils/spec';
 import { useDragState } from '../hooks/useDragState';
 
 export default function PostsWindow({
@@ -12,8 +11,7 @@ export default function PostsWindow({
   defaultPosition = { x: 0, y: 0 },
   onDragStop = () => {}
 }) {
-  const cfg = useThemedSpec('posts');
-  const { palette } = useTheme();
+  const cfg = useSpec('posts');
   const handleFocus = () => onFocus();
   const nodeRef = useRef(null);
   const { isDragging, handleDragStart, handleDragStop } = useDragState(handleFocus, onDragStop);

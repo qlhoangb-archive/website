@@ -7,14 +7,14 @@ const AboutWindow = dynamic(() => import('../src/components/AboutWindow'), { ssr
 const MuseumWindow = dynamic(() => import('../src/components/MuseumWindow'), { ssr: false });
 const FaqWindow = dynamic(() => import('../src/components/FaqWindow'), { ssr: false });
 const PostsWindow = dynamic(() => import('../src/components/PostsWindow'), { ssr: false });
-import { useThemedSpec } from '../src/theme/useThemedSpec';
+import { useSpec } from '../src/utils/spec';
 
 const WINDOW_KEYS = ['about', 'faq', 'museum', 'posts'];
 const ANIMATION_DURATION = 240;
 const WINDOW_POSITION_STORAGE_KEY = 'erichy-window-positions';
 
 export default function Home() {
-  const mainCfg = useThemedSpec('main');
+  const mainCfg = useSpec('main');
   const basePositions = useMemo(() => uiSpec.positioning || {}, []);
   const [windowLifecycle, setWindowLifecycle] = useState(() =>
     WINDOW_KEYS.reduce((acc, key) => {

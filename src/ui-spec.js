@@ -31,6 +31,7 @@ export default {
     faqQuestionBackground: '#E8C898',
     faqQuestionBorderColor: '#C47A55',
     mainBackgroundImage: '/sources/img/main/yugure.webp',
+    mainBackgroundAudio: '/sources/aud/main/yugure.mp3',
     homeAboutIcon:      '/sources/ico/home/yugure/about.svg',
     homePostsIcon:      '/sources/ico/home/yugure/posts.svg',
     homeFaqIcon:        '/sources/ico/home/yugure/faq.svg',

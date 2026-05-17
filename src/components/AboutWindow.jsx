@@ -2,8 +2,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import Draggable from 'react-draggable';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { useTheme } from '../theme/ThemeContext';
-import { useThemedSpec } from '../theme/useThemedSpec';
+import { useSpec, palette } from '../utils/spec';
 import { useDragState } from '../hooks/useDragState';
 
 export default function AboutWindow({
@@ -14,8 +13,7 @@ export default function AboutWindow({
   defaultPosition = { x: 0, y: 0 },
   onDragStop = () => {}
 }) {
-  const cfg = useThemedSpec('about');
-  const { palette } = useTheme();
+  const cfg = useSpec('about');
   const [content, setContent] = useState('Loading…');
 
   const handleFocus = () => onFocus();

@@ -1,10 +1,8 @@
 import React from 'react';
-import { useTheme } from '../theme/ThemeContext';
-import { useThemedSpec } from '../theme/useThemedSpec';
+import { useSpec, palette } from '../utils/spec';
 
 export default function HomeWindow({ onOpen }) {
-  const cfg = useThemedSpec('home');
-  const { palette } = useTheme();
+  const cfg = useSpec('home');
   const frameStroke = cfg.window.strokeColor || palette.frameStrokeColor || '#000000';
   return (
     <div style={{ position: 'fixed', top: '0px', left: '0px', right: '0px', bottom: '0px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
