@@ -49,7 +49,7 @@ export const TECH_ITEMS = [
     name: 'Attack Shark X3',
     fileName: '6.shark_x3.webp',
     description: `2023. Dec 10 // Attack Shark X3 // 
-    // mom's present, da 16th birthday. this was a gaming mouse. sold it after few months of using because i decided to quit games.`
+    // mom's present, 16th birthday. this wa a gaming mouse. sold it after few months of using because i decided to quit games.`
   },
   {
     key: 'za68-pro',
@@ -57,7 +57,7 @@ export const TECH_ITEMS = [
     name: 'ZA68 Pro',
     fileName: '7.za68_pro.webp',
     description: `2023. Dec 10 // ZA68 Pro // 
-    // my mom's present of my 16th birthday. I picked it because I love the LGBT led. continued using for a while until it broke around July 2023. long story. 😭`
+    // mom's present on 16th birthday. long story to tell cuz it's broken`
   },
   {
     key: 'moondrop-space-travel',
@@ -65,28 +65,31 @@ export const TECH_ITEMS = [
     name: 'Moondrop Space Travel',
     fileName: '8.space_travel.webp',
     description: `2025. Feb 21 // Moondrop Space Travel // 
-    // hell yah, I bought it following a friend's tell, love the trab, boost, volume, noise cancel, extend vol,... WE CAN'T NOT BLAME THIS SHIT BECAUSE IT WAS HELLY PERFECT. 😎`
+    // dropped out of the road, bought it following a friend, it's cool`
   },
   {
     key: 'hyperwork-hyperone-gen-2-silentium',
     order: 9,
     name: 'Hyperwork Hyperone Gen 2 & Silentium',
     fileName: '9.hyperone_gen_2_with_silentium.webp',
-    description: `2025. Apr 25 // Hyperwork. Hyperone Gen 2 & Silentium // special minimal ergonomic combo, keyboard & mouse. I bought this combination some days after taking the IELTS examination (I got 6.0 Overall - on March 22. 2025). Before, I simply used enormous gears and they took huge spaces on the desk, so my needs changed then... 😔`
+    description: `2025. Apr 25 // Hyperwork. Hyperone Gen 2 & Silentium // 
+    // special minimal ergonomic combo, cuz the gears on desk were hugely taking spaces`
   },
   {
     key: 'logitech-ergo-m575s',
     order: 10,
     name: 'Logitech Ergo M575s',
     fileName: '10.m575s.webp',
-    description: `2025. May 24 // Logitech Ergo M575s // after realizing my desk still sucked, I actively tried to find a stable-in-one-place mouse, which is the kind of 'trackball' mouse. bought it in used condition with 30% of the original price, then I gave the ergonomic Silentium to my mom. my first trackball, in the long-term journey with them! 😆`
+    description: `2025. May 24 // Logitech Ergo M575s // 
+    // things on desk still sucked, find a way to go, this is the kind of 'trackball' mouse and it does what it meannt to does`
   },
   {
     key: 'seiko-watch',
     order: 11,
     name: 'Seiko Watch',
     fileName: '11.seiko_idk.webp',
-    description: `2025. Mar 14 // Seiko Watch // a special gift from Mr.Agata, our japanese friend. Agata decided to give me the watch through my dad, while my dad visited Japan and his friends, including Mr.Agata.`
+    description: `2025. Mar 14 // Seiko Watch // 
+    // special gift from Agata-san, ma jap uncle. if you could read engl, arigatou gozaimuch 😭 for my first watch in the life`
   },
   {
     key: 'asus-vivobook-x509fa',
@@ -94,7 +97,7 @@ export const TECH_ITEMS = [
     name: 'Asus Vivobook X509FA',
     fileName: '12.x509fa.webp',
     description: `2025. April 13 // 
-    // uncle's old laptop, just became mine.`
+    // uncle's second laptop, just became mine. first ricing tool!`
   },
   {
     key: 'logitech-cordless-trackman-wheel',
